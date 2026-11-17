@@ -16,6 +16,9 @@ class Start extends Phaser.Scene {
         this.player = this.physics.add.sprite(400, 250, 'cook');
 
         this.player.setCollideWorldBounds(true);
+        //complete burger
+        this.burger = this.add.image(400, 400, 'burger');
+        this.burger.setVisible(false);
         //add ingredients to screen 
         this.topbun = this.physics.add.sprite(100, 300, 'topbun');
         this.cheese = this.physics.add.sprite(150, 150, 'cheese');
@@ -73,34 +76,52 @@ class Start extends Phaser.Scene {
         this.topbun.destroy();
         this.score++;
         this.scoreText.setText('Ingredients: ' + this.score);
+        if (this.score == 6){
+            this.burger.setVisible(true);
+        }
     }
     collectCheese(){
         this.cheese.destroy();
         this.score++;
         this.scoreText.setText('Ingredients: ' + this.score);
+        if (this.score == 6){
+            this.burger.setVisible(true);
+        }
     }
     collectLettuce(){
         this.lettuce.destroy();
         this.score++;
         this.scoreText.setText('Ingredients: ' + this.score);
+        if (this.score == 6){
+            this.burger.setVisible(true);
+        }
 
     }
     collectTomato(){
         this.tomato.destroy();
         this.score++;
         this.scoreText.setText('Ingredients: ' + this.score);
+        if (this.score == 6){
+            this.burger.setVisible(true);
+        }
 
     }
     collectPatty(){
         this.patty.destroy();
         this.score++;
         this.scoreText.setText('Ingredients: ' + this.score);
+        if (this.score == 6){
+            this.burger.setVisible(true);
+        }
 
     }
     collectBottombun(){
         this.bottombun.destroy();
         this.score++;
         this.scoreText.setText('Ingredients: ' + this.score);
+        if (this.score == 6){
+            this.burger.setVisible(true);
+        }
     }
 
 }
