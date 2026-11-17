@@ -17,14 +17,19 @@ class Start extends Phaser.Scene {
 
         this.player.setCollideWorldBounds(true);
         //add ingredients to screen 
+        this.topbun = this.physics.add.sprite(100, 300, 'topbun');
         this.cheese = this.physics.add.sprite(150, 150, 'cheese');
         this.lettuce = this.physics.add.sprite(200, 200, 'lettuce');
         this.tomato = this.physics.add.sprite(250, 250, 'tomato');
         this.patty = this.physics.add.sprite(300, 300, 'patty');
+        this.bottombun = this.physics.add.sprite(500, 500, 'bottombun');
+
+        this.physics.add.overlap(this.player, this.topbun, this.collectTopbun, null, this);
         this.physics.add.overlap(this.player, this.cheese, this.collectCheese, null, this);
         this.physics.add.overlap(this.player, this.lettuce, this.collectLettuce, null, this);
         this.physics.add.overlap(this.player, this.tomato, this.collectTomato, null, this);
         this.physics.add.overlap(this.player, this.patty, this.collectPatty, null, this);
+        this.physics.add.overlap(this.player, this.bottombun, this.collectBottombun, null, this);
 
     
         //collection score counter
@@ -63,6 +68,12 @@ class Start extends Phaser.Scene {
         this.player.setVelocityY(velocityY);
 
     }
+
+    collectTopbun(){
+        this.topbun.destroy();
+        this.score++;
+        this.scoreText.setText('Ingredients: ' + this.score);
+    }
     collectCheese(){
         this.cheese.destroy();
         this.score++;
@@ -85,6 +96,11 @@ class Start extends Phaser.Scene {
         this.score++;
         this.scoreText.setText('Ingredients: ' + this.score);
 
+    }
+    collectBottombun(){
+        this.bottombun.destroy();
+        this.score++;
+        this.scoreText.setText('Ingredients: ' + this.score);
     }
 
 }
