@@ -16,6 +16,23 @@ class Start extends Phaser.Scene {
         this.player = this.physics.add.sprite(400, 250, 'cook');
 
         this.player.setCollideWorldBounds(true);
+        //add ingredients to screen 
+        this.cheese = this.physics.add.sprite(150, 150, 'cheese');
+        this.lettuce = this.physics.add.sprite(200, 200, 'lettuce');
+        this.tomato = this.physics.add.sprite(250, 250, 'tomato');
+        this.patty = this.physics.add.sprite(300, 300, 'patty');
+        this.physics.add.overlap(this.player, this.cheese, this.collectCheese, null, this);
+        this.physics.add.overlap(this.player, this.lettuce, this.collectLettuce, null, this);
+        this.physics.add.overlap(this.player, this.tomato, this.collectTomato, null, this);
+        this.physics.add.overlap(this.player, this.patty, this.collectPatty, null, this);
+
+    
+        //collection score counter
+        this.score = 0;
+        this.scoreText = this.add.text(20,20, 'Ingredients: 0', {
+            fontSize: '24px',
+            fill: '#3b2222'
+        });
 
         // create keys
         this.keyLEFT = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.LEFT);
@@ -44,6 +61,29 @@ class Start extends Phaser.Scene {
         // Apply movement
         this.player.setVelocityX(velocityX);
         this.player.setVelocityY(velocityY);
+
+    }
+    collectCheese(){
+        this.cheese.destroy();
+        this.score++;
+        this.scoreText.setText('Ingredients: ' + this.score);
+    }
+    collectLettuce(){
+        this.lettuce.destroy();
+        this.score++;
+        this.scoreText.setText('Ingredients: ' + this.score);
+
+    }
+    collectTomato(){
+        this.tomato.destroy();
+        this.score++;
+        this.scoreText.setText('Ingredients: ' + this.score);
+
+    }
+    collectPatty(){
+        this.patty.destroy();
+        this.score++;
+        this.scoreText.setText('Ingredients: ' + this.score);
 
     }
 
