@@ -13,10 +13,14 @@ let config = {
             debug: true,
         }
     },
-    scene: [ Movement ]
-}
+    scene: [ Start ]
+};
 
 let game = new Phaser.Game(config)
 
 let cursors
 let { height, width } = game.config
+let centerX = game.config.width / 2
+let centerY = game.config.height/ 2
+
+let keyLEFT, keyRIGHT, keyDOWN, keyUP
