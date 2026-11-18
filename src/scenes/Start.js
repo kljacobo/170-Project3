@@ -42,6 +42,24 @@ class Start extends Phaser.Scene {
             fill: '#3b2222'
         });
 
+        //Collection order label
+        this.orderText = this.add.text(20, 60, 'Collection order:', {
+            fontSize: '24px',
+            fill: '#ffff'
+        });
+
+        //ingredients order 
+        this.ingredients = ['bottombun','patty','cheese','tomato','lettuce','topbun']
+        this.ingredientPNG = []
+        this.ingredients.forEach((ingredient, index) => {
+            let image = this.add.image(
+            290 + (index * 30), 75, ingredient);
+            image.setScale(0.7);
+            this.ingredientPNG.push(image);
+        }) 
+        
+
+
         // create keys
         this.keyLEFT = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.LEFT);
         this.keyRIGHT = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.RIGHT);
