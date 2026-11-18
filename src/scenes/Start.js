@@ -89,72 +89,80 @@ class Start extends Phaser.Scene {
     }
 
     collectTopbun(){
-        this.topbun.destroy();
-        this.score++;
-        this.scoreText.setText('Ingredients: ' + this.score);
-        if (this.score == 6){
-            this.burger.setVisible(true);
+        if(this.collectIngredient('topbun')){
+            this.topbun.destroy();
+            this.score++;
+            this.scoreText.setText('Ingredients: ' + this.score);
+            if (this.score == 6){
+                this.burger.setVisible(true);
+            }
         }
-        this.collectIngredient('topbun');
     }
     collectCheese(){
-        this.cheese.destroy();
-        this.score++;
-        this.scoreText.setText('Ingredients: ' + this.score);
-        if (this.score == 6){
-            this.burger.setVisible(true);
+        if(this.collectIngredient('cheese')){
+            this.cheese.destroy();
+            this.score++;
+            this.scoreText.setText('Ingredients: ' + this.score);
+            if (this.score == 6){
+                this.burger.setVisible(true);
+            }
         }
-        this.collectIngredient('cheese');
     }
     collectLettuce(){
-        this.lettuce.destroy();
-        this.score++;
-        this.scoreText.setText('Ingredients: ' + this.score);
-        if (this.score == 6){
-            this.burger.setVisible(true);
+        if(this.collectIngredient('lettuce')){
+            this.lettuce.destroy();
+            this.score++;
+            this.scoreText.setText('Ingredients: ' + this.score);
+            if (this.score == 6){
+                this.burger.setVisible(true);
+            }
         }
-        this.collectIngredient('lettuce');
-
     }
     collectTomato(){
-        this.tomato.destroy();
-        this.score++;
-        this.scoreText.setText('Ingredients: ' + this.score);
-        if (this.score == 6){
-            this.burger.setVisible(true);
-        }
-        this.collectIngredient('tomato');
-
+        if(this.collectIngredient('tomato')){
+            this.tomato.destroy();
+            this.score++;
+            this.scoreText.setText('Ingredients: ' + this.score);
+            if (this.score == 6){
+                this.burger.setVisible(true);
+            }
+        } 
     }
     collectPatty(){
-        this.patty.destroy();
-        this.score++;
-        this.scoreText.setText('Ingredients: ' + this.score);
-        if (this.score == 6){
-            this.burger.setVisible(true);
+        if(this.collectIngredient('patty')){
+            this.patty.destroy();
+            this.score++;
+            this.scoreText.setText('Ingredients: ' + this.score);
+            if (this.score == 6){
+                this.burger.setVisible(true);
+            }
         }
-        this.collectIngredient('patty');
-
     }
     collectBottombun(){
-        this.bottombun.destroy();
-        this.score++;
-        this.scoreText.setText('Ingredients: ' + this.score);
-        if (this.score == 6){
-            this.burger.setVisible(true);
+        if(this.collectIngredient('bottombun')){
+            this.bottombun.destroy();
+            this.score++;
+            this.scoreText.setText('Ingredients: ' + this.score);
+            if (this.score == 6){
+                this.burger.setVisible(true);
+            }
         }
-        this.collectIngredient('bottombun');
     }
 
+    //Removes ingredeint png from list after it gets collected
     collectIngredient(ingredient){
-        let index = this.ingredients.indexOf(ingredient);
-        if(index !== -1){
-            this.ingredientPNG[index].destroy();
-            this.ingredientPNG.splice(index, 1);
-            this.ingredients.splice(index, 1);
-            this.ingredientPNG.forEach((image, i) => {
-                image.x = 300 + (i * 40);
-            });
+        if(ingredient == this.ingredients[0]){
+            let index = this.ingredients.indexOf(ingredient);
+                if(index !== -1){
+                    this.ingredientPNG[index].destroy();
+                    this.ingredientPNG.splice(index, 1);
+                    this.ingredients.splice(index, 1);
+                    this.ingredientPNG.forEach((image, i) => {
+                        image.x = 300 + (i * 40);
+                    });
+                }
+                return true;
         }
+        return false;
     }
 }
