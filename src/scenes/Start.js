@@ -57,8 +57,6 @@ class Start extends Phaser.Scene {
             image.setScale(0.7);
             this.ingredientPNG.push(image);
         }) 
-        
-
 
         // create keys
         this.keyLEFT = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.LEFT);
@@ -97,6 +95,7 @@ class Start extends Phaser.Scene {
         if (this.score == 6){
             this.burger.setVisible(true);
         }
+        this.collectIngredient('topbun');
     }
     collectCheese(){
         this.cheese.destroy();
@@ -105,6 +104,7 @@ class Start extends Phaser.Scene {
         if (this.score == 6){
             this.burger.setVisible(true);
         }
+        this.collectIngredient('cheese');
     }
     collectLettuce(){
         this.lettuce.destroy();
@@ -113,6 +113,7 @@ class Start extends Phaser.Scene {
         if (this.score == 6){
             this.burger.setVisible(true);
         }
+        this.collectIngredient('lettuce');
 
     }
     collectTomato(){
@@ -122,6 +123,7 @@ class Start extends Phaser.Scene {
         if (this.score == 6){
             this.burger.setVisible(true);
         }
+        this.collectIngredient('tomato');
 
     }
     collectPatty(){
@@ -131,6 +133,7 @@ class Start extends Phaser.Scene {
         if (this.score == 6){
             this.burger.setVisible(true);
         }
+        this.collectIngredient('patty');
 
     }
     collectBottombun(){
@@ -140,6 +143,18 @@ class Start extends Phaser.Scene {
         if (this.score == 6){
             this.burger.setVisible(true);
         }
+        this.collectIngredient('bottombun');
     }
 
+    collectIngredient(ingredient){
+        let index = this.ingredients.indexOf(ingredient);
+        if(index !== -1){
+            this.ingredientPNG[index].destroy();
+            this.ingredientPNG.splice(index, 1);
+            this.ingredients.splice(index, 1);
+            this.ingredientPNG.forEach((image, i) => {
+                image.x = 300 + (i * 40);
+            });
+        }
+    }
 }
