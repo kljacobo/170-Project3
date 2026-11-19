@@ -11,7 +11,7 @@ class Start extends Phaser.Scene {
         this.load.image('topbun', 'assets/topbun.png')
 
         // load tilemap
-        //this.load.tilemapTiledJSON("kitchenmap", "assets/kitchenmap.json")
+        this.load.tilemapTiledJSON("kitchenmap", "assets/kitchenmap.json")
 
         // load tileset images
         this.load.image("floorswalls", "assets/floorswalls_LRK.png");
@@ -21,50 +21,50 @@ class Start extends Phaser.Scene {
     }   
 
     create(){
-        //  // Create the tilemap
-        // const map = this.make.tilemap({ key: "kitchenmap" });
+        // Create the tilemap
+        const map = this.make.tilemap({ key: "kitchenmap" });
 
-        // // Connect tilesets
-        // const floorswalls = map.addTilesetImage(
-        //     "floorswalls_lrk",
-        //     "floorswalls"
-        // );
+        // Connect tilesets
+        const floorswalls = map.addTilesetImage(
+            "floorswalls_lrk",
+            "floorswalls"
+        );
 
-        // const kitchen = map.addTilesetImage(
-        //     "kitchen_LRK",
-        //     "kitchen"
-        // );
+        const kitchen = map.addTilesetImage(
+            "kitchen_LRK",
+            "kitchen"
+        );
 
-        // const cabinets = map.addTilesetImage(
-        //     "cabinets_LRK",
-        //     "cabinets"
-        // );
+        const cabinets = map.addTilesetImage(
+            "cabinets_LRK",
+            "cabinets"
+        );
 
-        // const decorations = map.addTilesetImage(
-        //     "decorations_LRK",
-        //     "decorations"
-        // );
+        const decorations = map.addTilesetImage(
+            "decorations_LRK",
+            "decorations"
+        );
 
-        // // Combine all tilesets
-        // const tilesets = [
-        //     floorswalls,
-        //     kitchen,
-        //     cabinets,
-        //     decorations
-        // ];
+        // Combine all tilesets
+        const tilesets = [
+            floorswalls,
+            kitchen,
+            cabinets,
+            decorations
+        ];
 
-        // // Create the floor layer (first layer)
-        // const floorLayer = map.createLayer("floor", tilesets, 0, 0);
+        // Create the floor layer (first layer)
+        const floorLayer = map.createLayer("floor", tilesets, 0, 0);
 
-        // // Create the maze layer (second layer)
-        // const mazeLayer = map.createLayer("maze", tilesets, 0, 0);
+        // Create the maze layer (second layer)
+        const mazeLayer = map.createLayer("maze", tilesets, 0, 0);
 
-        // mazeLayer.setCollisionByExclusion([-1]);
+        mazeLayer.setCollisionByExclusion([-1]);
 
         // create player character
         this.player = this.physics.add.sprite(400, 250, 'cook');
 
-        //this.physics.add.collider(this.player, mazeLayer);
+        this.physics.add.collider(this.player, mazeLayer);
 
         this.player.setCollideWorldBounds(true);
 
@@ -74,11 +74,11 @@ class Start extends Phaser.Scene {
 
         //add ingredients to screen 
         this.topbun = this.physics.add.sprite(100, 300, 'topbun');
-        this.cheese = this.physics.add.sprite(150, 150, 'cheese');
-        this.lettuce = this.physics.add.sprite(200, 200, 'lettuce');
+        this.cheese = this.physics.add.sprite(600, 275, 'cheese');
+        this.lettuce = this.physics.add.sprite(450, 270, 'lettuce');
         this.tomato = this.physics.add.sprite(250, 250, 'tomato');
-        this.patty = this.physics.add.sprite(300, 300, 'patty');
-        this.bottombun = this.physics.add.sprite(500, 500, 'bottombun');
+        this.patty = this.physics.add.sprite(100, 470, 'patty');
+        this.bottombun = this.physics.add.sprite(450, 350, 'bottombun');
 
         this.physics.add.overlap(this.player, this.topbun, this.collectTopbun, null, this);
         this.physics.add.overlap(this.player, this.cheese, this.collectCheese, null, this);
