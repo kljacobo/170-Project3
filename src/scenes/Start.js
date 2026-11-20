@@ -73,12 +73,12 @@ class Start extends Phaser.Scene {
         this.burger.setVisible(false);
 
         //add ingredients to screen 
-        this.topbun = this.physics.add.sprite(100, 300, 'topbun');
-        this.cheese = this.physics.add.sprite(600, 275, 'cheese');
-        this.lettuce = this.physics.add.sprite(450, 270, 'lettuce');
-        this.tomato = this.physics.add.sprite(250, 250, 'tomato');
+        this.topbun = this.physics.add.sprite(275, 700, 'topbun');
+        this.cheese = this.physics.add.sprite(700, 250, 'cheese');
+        this.lettuce = this.physics.add.sprite(600, 700, 'lettuce');
+        this.tomato = this.physics.add.sprite(200, 250, 'tomato');
         this.patty = this.physics.add.sprite(100, 470, 'patty');
-        this.bottombun = this.physics.add.sprite(450, 350, 'bottombun');
+        this.bottombun = this.physics.add.sprite(720, 400, 'bottombun');
 
         this.physics.add.overlap(this.player, this.topbun, this.collectTopbun, null, this);
         this.physics.add.overlap(this.player, this.cheese, this.collectCheese, null, this);
