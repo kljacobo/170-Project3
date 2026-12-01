@@ -21,6 +21,9 @@ class Start extends Phaser.Scene {
     }   
 
     create(){
+        //create time up variable
+        this.timeUp = false;
+
         // Create the tilemap
         const map = this.make.tilemap({ key: "kitchenmap" });
 
@@ -98,7 +101,7 @@ class Start extends Phaser.Scene {
         //Collection order label
         this.orderText = this.add.text(20, 60, 'Collection order:', {
             fontSize: '24px',
-            fill: '#ffff'
+            fill: '#00000'
         });
 
         //ingredients order 
@@ -116,9 +119,35 @@ class Start extends Phaser.Scene {
         this.keyRIGHT = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.RIGHT);
         this.keyUP = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.UP);
         this.keyDOWN = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.DOWN);
+
+
+        //create timer
+        this.duration = 40;
+        this.timerEvent = this.time.addEvent({
+            delay: this.duration * 1000,
+            callback: this.onTimerComplete,
+            callbackScope: this
+        });
+
+        //timer label
+        this.timeLabel = this.add.text(20, 90, 'Time:', {
+            fontSize: '28px',
+            color: '#000000'
+        });
+
+        //timer bar
+        this.timerText = this.add.text(325, 20, ' ', {fontSize: '28px', color: '#0000'});
+        this.barBg = this.add.rectangle(120, 92, 240, 24, 0x333333).setOrigin(0,0);
+        this.barFill = this.add.rectangle(120, 92, 240, 24, 0x00ff88).setOrigin(0,0);
+
     }
 
     update(){
+
+        if (this.timeUp) {
+                this.player.setVelocity(0, 0);
+        return;
+        }
 
         let velocityX = 0;
         let velocityY = 0;
@@ -139,7 +168,33 @@ class Start extends Phaser.Scene {
         this.player.setVelocityX(velocityX);
         this.player.setVelocityY(velocityY);
 
+        if (!this.timerEvent) return;
+
+        const remaining = Math.max(0, this.timerEvent.getRemainingSeconds());
+        this.timerText.setText(remaining.toFixed(1) + 's');
+
+        if(remaining <= 10){
+            this.barFill.setFillStyle(0xff0000);
+        } else{
+            this.barFill.setFillStyle(0x00ff88);
+        }
+
+
+        //makes bar go down with time
+        const ratio = 1 - this.timerEvent.getProgress();
+        this.barFill.width = 240 * ratio;
+
     }
+
+    onTimerComplete() {
+        this.timeUp = true;
+        this.timerText.setText('0.0s');
+        this.barFill.width = 0;
+        //Stop player movement
+        this.player.setVelocity(0, 0);
+    }
+
+    
 
     collectTopbun(){
         if(this.collectIngredient('topbun')){
