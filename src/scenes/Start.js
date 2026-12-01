@@ -9,6 +9,7 @@ class Start extends Phaser.Scene {
         this.load.image('patty', 'assets/patty.png')
         this.load.image('tomato', 'assets/tomato.png')
         this.load.image('topbun', 'assets/topbun.png')
+        this.load.image('HURRAY', 'assets/HURRAY.png')
 
         // load tilemap
         this.load.tilemapTiledJSON("kitchenmap", "assets/kitchenmap.json")
@@ -21,6 +22,8 @@ class Start extends Phaser.Scene {
     }   
 
     create(){
+        this.yay = this.physics.add.group();
+
         //create time up variable
         this.timeUp = false;
 
@@ -145,7 +148,7 @@ class Start extends Phaser.Scene {
     update(){
 
         if (this.timeUp) {
-                this.player.setVelocity(0, 0);
+            this.player.setVelocity(0, 0);
         return;
         }
 
@@ -194,6 +197,13 @@ class Start extends Phaser.Scene {
         this.player.setVelocity(0, 0);
     }
 
+    Celebrate() {
+        let x = this.scale.width / 2;
+        let hurray = this.physics.add.image(x, -100, 'HURRAY');
+        hurray.setVelocityY(150);
+        hurray.setScale(0.5);
+    }
+
     
 
     collectTopbun(){
@@ -203,6 +213,9 @@ class Start extends Phaser.Scene {
             this.scoreText.setText('Ingredients: ' + this.score);
             if (this.score == 6){
                 this.burger.setVisible(true);
+                this.timerEvent.remove();
+                this.Celebrate();
+
             }
         }
     }
@@ -211,9 +224,6 @@ class Start extends Phaser.Scene {
             this.cheese.destroy();
             this.score++;
             this.scoreText.setText('Ingredients: ' + this.score);
-            if (this.score == 6){
-                this.burger.setVisible(true);
-            }
         }
     }
     collectLettuce(){
@@ -221,9 +231,7 @@ class Start extends Phaser.Scene {
             this.lettuce.destroy();
             this.score++;
             this.scoreText.setText('Ingredients: ' + this.score);
-            if (this.score == 6){
-                this.burger.setVisible(true);
-            }
+
         }
     }
     collectTomato(){
@@ -231,9 +239,6 @@ class Start extends Phaser.Scene {
             this.tomato.destroy();
             this.score++;
             this.scoreText.setText('Ingredients: ' + this.score);
-            if (this.score == 6){
-                this.burger.setVisible(true);
-            }
         } 
     }
     collectPatty(){
@@ -241,9 +246,6 @@ class Start extends Phaser.Scene {
             this.patty.destroy();
             this.score++;
             this.scoreText.setText('Ingredients: ' + this.score);
-            if (this.score == 6){
-                this.burger.setVisible(true);
-            }
         }
     }
     collectBottombun(){
@@ -251,9 +253,6 @@ class Start extends Phaser.Scene {
             this.bottombun.destroy();
             this.score++;
             this.scoreText.setText('Ingredients: ' + this.score);
-            if (this.score == 6){
-                this.burger.setVisible(true);
-            }
         }
     }
 
