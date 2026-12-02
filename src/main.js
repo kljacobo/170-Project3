@@ -13,7 +13,7 @@ let config = {
             debug: true,
         }
     },
-    scene: [ Start ]
+    scene: [ HomeScreen, Start ]
 };
 
 let game = new Phaser.Game(config)

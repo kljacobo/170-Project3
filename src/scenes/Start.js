@@ -1,4 +1,7 @@
 class Start extends Phaser.Scene {
+    constructor(){
+        super('Start');
+    }
 
     preload(){
         this.load.image('bottombun', 'assets/bottombun.png')
