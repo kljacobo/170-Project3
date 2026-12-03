@@ -77,6 +77,10 @@ class Start extends Phaser.Scene {
 
         this.player.setCollideWorldBounds(true);
 
+        //camera movement
+        this.cameras.main.startFollow(this.player);
+        this.cameras.main.setZoom(2);
+
         //complete burger
         this.burger = this.add.image(400, 400, 'burger');
         this.burger.setVisible(false);
@@ -99,24 +103,25 @@ class Start extends Phaser.Scene {
     
         //collection score counter
         this.score = 0;
-        this.scoreText = this.add.text(20,20, 'Ingredients: 0', {
-            fontSize: '24px',
-            fill: '#3b2222'
-        });
+        this.scoreText = this.add.text(200,200, 'Ingredients: 0', {
+            fontSize: '12px',
+            fill: '#0'
+        }).setScrollFactor(0);
 
         //Collection order label
-        this.orderText = this.add.text(20, 60, 'Collection order:', {
-            fontSize: '24px',
+        this.orderText = this.add.text(200, 220, 'Collection order:', {
+            fontSize: '12px',
             fill: '#00000'
-        });
+        }).setScrollFactor(0);
 
         //ingredients order 
         this.ingredients = ['bottombun','patty','cheese','tomato','lettuce','topbun']
         this.ingredientPNG = []
         this.ingredients.forEach((ingredient, index) => {
             let image = this.add.image(
-            290 + (index * 30), 75, ingredient);
-            image.setScale(0.7);
+            335 + (index * 40), 226, ingredient);
+            image.setScale(0.5);
+            image.setScrollFactor(0);
             this.ingredientPNG.push(image);
         }) 
 
@@ -136,15 +141,15 @@ class Start extends Phaser.Scene {
         });
 
         //timer label
-        this.timeLabel = this.add.text(20, 90, 'Time:', {
-            fontSize: '28px',
+        this.timeLabel = this.add.text(200, 240, 'Time:', {
+            fontSize: '12px',
             color: '#000000'
-        });
+        }).setScrollFactor(0);
 
         //timer bar
-        this.timerText = this.add.text(325, 20, ' ', {fontSize: '28px', color: '#0000'});
-        this.barBg = this.add.rectangle(120, 92, 240, 24, 0x333333).setOrigin(0,0);
-        this.barFill = this.add.rectangle(120, 92, 240, 24, 0x00ff88).setOrigin(0,0);
+        this.timerText = this.add.text(170, 243, ' ', {fontSize: '12px', color: '#b9111100'}).setScrollFactor(0);
+        this.barBg = this.add.rectangle(240, 240, 240, 10, 0x333333).setOrigin(0,0).setScrollFactor(0);
+        this.barFill = this.add.rectangle(240, 240, 240, 10, 0x00ff88).setOrigin(0,0).setScrollFactor(0);
 
     }
 
@@ -268,7 +273,7 @@ class Start extends Phaser.Scene {
                     this.ingredientPNG.splice(index, 1);
                     this.ingredients.splice(index, 1);
                     this.ingredientPNG.forEach((image, i) => {
-                        image.x = 300 + (i * 40);
+                        image.x = 335 + (i * 40);
                     });
                 }
                 return true;
