@@ -164,16 +164,16 @@ class Start extends Phaser.Scene {
         let velocityY = 0;
 
         if (this.keyRIGHT.isDown) {
-            velocityX = 200
+            velocityX = 250
         }
         if (this.keyLEFT.isDown) {
-            velocityX = -200
+            velocityX = -250
         }
         if (this.keyDOWN.isDown) {
-            velocityY = 200
+            velocityY = 250
         }
         if (this.keyUP.isDown) {
-            velocityY = -200
+            velocityY = -250
         }    
         // Apply movement
         this.player.setVelocityX(velocityX);
