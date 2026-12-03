@@ -13,6 +13,9 @@ class Start extends Phaser.Scene {
         this.load.image('tomato', 'assets/tomato.png')
         this.load.image('topbun', 'assets/topbun.png')
         this.load.image('HURRAY', 'assets/HURRAY.png')
+        this.load.audio('background', 'assets/background.wav')
+        this.load.audio('collect', 'assets/collect.wav')
+        this.load.audio('win', 'assets/win.wav')
 
         // load tilemap
         this.load.tilemapTiledJSON("kitchenmap", "assets/kitchenmap.json")
@@ -25,6 +28,19 @@ class Start extends Phaser.Scene {
     }   
 
     create(){
+        //add audio
+        this.backgroundMusic = this.sound.add('background', {
+            loop: true,
+            volume: 0.5
+        });
+        this.backgroundMusic.play();
+        this.collectSound = this.sound.add('collect', {
+            volume: 0.7
+        });
+        this.winSound = this.sound.add('win', {
+            volume: 0.8
+        });
+
         this.yay = this.physics.add.group();
 
         //create time up variable
@@ -222,6 +238,8 @@ class Start extends Phaser.Scene {
             if (this.score == 6){
                 this.burger.setVisible(true);
                 this.timerEvent.remove();
+                this.backgroundMusic.stop();
+                this.winSound.play();
                 this.Celebrate();
 
             }
@@ -267,6 +285,7 @@ class Start extends Phaser.Scene {
     //Removes ingredeint png from list after it gets collected
     collectIngredient(ingredient){
         if(ingredient == this.ingredients[0]){
+            this.collectSound.play();
             let index = this.ingredients.indexOf(ingredient);
                 if(index !== -1){
                     this.ingredientPNG[index].destroy();
