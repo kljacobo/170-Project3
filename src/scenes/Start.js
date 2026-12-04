@@ -98,7 +98,7 @@ class Start extends Phaser.Scene {
         this.cameras.main.setZoom(2);
 
         //complete burger
-        this.burger = this.add.image(400, 400, 'burger');
+        this.burger = this.add.image(285, 700, 'burger');
         this.burger.setVisible(false);
 
         //add ingredients to screen 
@@ -222,7 +222,7 @@ class Start extends Phaser.Scene {
     }
 
     Celebrate() {
-        let x = this.scale.width / 2;
+        let x = 260;
         let hurray = this.physics.add.image(x, -100, 'HURRAY');
         hurray.setVelocityY(150);
         hurray.setScale(0.5);
